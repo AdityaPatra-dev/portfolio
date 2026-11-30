@@ -47,7 +47,7 @@ export const profileData: ProfileData = {
   linkedinUrl: "https://www.linkedin.com/in/aditya-patra-dev/",
   dockerHubUrl: "https://hub.docker.com/u/adityapatra",
   huggingFaceUrl: "https://huggingface.co/Aditya9438",
-  twitterUrl: "https://x.com/Aditya_patra943",
+  twitterUrl: "https://x.com/adityapatradev",
   youtubeUrl: "https://youtube.com/@Aditya_Learns_tech",
   hashnodeUrl: "https://hashnode.com/@AdityaPatra",
   instagramUrl: "https://www.instagram.com/adityapatradev/",

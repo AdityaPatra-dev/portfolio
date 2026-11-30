@@ -506,6 +506,7 @@ export const projectsData: Project[] = [
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/Novels-World",
     coverImage: "/projects/novels-world/browse.jpg",
+    demoVideo: "/projects/novels-world/demo.mp4",
     screenshots: [
       { url: "/projects/novels-world/browse.jpg", caption: "Browse Multi-Template Novel Sources (31+ Extractors)" },
       { url: "/projects/novels-world/library.jpg", caption: "Offline Library & Reading Progress Tracking" },
@@ -618,12 +619,15 @@ export const projectsData: Project[] = [
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/Manhua-extractor",
     liveUrl: "https://github.com/AdityaPatra-dev/Manhua-extractor/releases",
-    coverImage: "https://raw.githubusercontent.com/AdityaPatra-dev/Manhua-extractor/main/docs/images/saved_library.jpg",
+    coverImage: "/projects/manhua-extractor/screen1.jpg",
+    demoVideo: "/projects/manhua-extractor/demo.mp4",
     screenshots: [
+      { url: "/projects/manhua-extractor/screen1.jpg", caption: "Manhua-extractor Android App — Home & Library View" },
+      { url: "/projects/manhua-extractor/screen2.jpg", caption: "Multi-Source Search & Series Extraction" },
+      { url: "/projects/manhua-extractor/screen3.jpg", caption: "Offline Reader & Chapter Management" },
+      { url: "/projects/manhua-extractor/screen4.jpg", caption: "OPDS Catalog, Backup & Engine Settings" },
       { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Manhua-extractor/main/docs/images/saved_library.jpg", caption: "Saved Offline Manga/Manhua Library & Multi-Volume Sync" },
-      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Manhua-extractor/main/docs/images/series_details.jpg", caption: "Series Metadata, Chapter Selection & Extraction Status" },
-      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Manhua-extractor/main/docs/images/downloader_config.jpg", caption: "Downloader Engine Configuration & WebP/CBZ Compiler" },
-      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Manhua-extractor/main/docs/images/navigation_drawer.jpg", caption: "Standalone Android App Navigation & OPDS Server Controls" }
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Manhua-extractor/main/docs/images/downloader_config.jpg", caption: "Downloader Engine Configuration & WebP/CBZ Compiler" }
     ],
     metrics: [
       { label: "Latest Release", value: "v1.3.1 APK" },

@@ -373,6 +373,84 @@ export const ProjectDetailPage: React.FC = () => {
         </section>
       )}
 
+      {/* Detailed Project Information & Technical Specifications */}
+      <section className="border-t border-dashed border-zinc-200 dark:border-zinc-800 pt-6 space-y-4">
+        <h2 className="text-xl sm:text-2xl font-serif italic text-zinc-900 dark:text-zinc-100">
+          Detailed Project Information
+        </h2>
+
+        <div className="border border-dashed border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-[#18191e]/50 rounded-lg overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-dashed divide-zinc-200 dark:divide-zinc-800">
+            <div className="p-4 space-y-2.5 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-zinc-500 dark:text-zinc-400">Domain</span>
+                <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100 capitalize">
+                  {project.category.replace('_', ' / ')}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-zinc-500 dark:text-zinc-400">Status</span>
+                <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
+                  {project.statusLabel}
+                </span>
+              </div>
+              {project.period && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-zinc-500 dark:text-zinc-400">Timeline</span>
+                  <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
+                    {project.period}
+                  </span>
+                </div>
+              )}
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-zinc-500 dark:text-zinc-400">Media Assets</span>
+                <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
+                  {project.screenshots ? `${project.screenshots.length} Screenshots` : 'Architecture Mockup'}
+                  {project.demoVideo ? ' · Demo Video' : ''}
+                </span>
+              </div>
+            </div>
+
+            <div className="p-4 space-y-2.5 text-xs">
+              <div className="font-mono text-zinc-500 dark:text-zinc-400">Executive Overview</div>
+              <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                {project.summary}
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1 font-mono">
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-navy dark:text-blue-400 hover:underline underline-offset-4"
+                  >
+                    <span>Source Repository</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:underline underline-offset-4"
+                  >
+                    <span>Live / Releases</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
+                <Link
+                  to="/projects"
+                  className="inline-flex items-center gap-1 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                >
+                  <span>All Projects →</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Lightbox Modal */}
       {lightboxOpen && currentShot && (
         <div

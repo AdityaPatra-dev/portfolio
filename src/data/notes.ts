@@ -2,6 +2,69 @@ import { EngineeringNote } from '../types';
 
 export const engineeringNotesData: EngineeringNote[] = [
   {
+    id: "netfreedom-dpi-vs-stateful-firewalls",
+    slug: "stateless-dpi-vs-enterprise-firewalls-netfreedom",
+    title: "Stateless DPI vs. Enterprise Stateful Firewalls: Designing NetFreedom's Dual-Engine Bypass",
+    date: "November 2026",
+    category: "Networking",
+    readTime: "8 min read",
+    summary: "Why packet-splitting tools like ByeDPI fail against stateful Fortinet/Cisco campus firewalls, and how NetFreedom combines ciadpi, pure-Rust boringtun WireGuard, and mapdns fake-IP resolution.",
+    content: [
+      "While engineering NetFreedom for restrictive campus and enterprise Wi-Fi networks, we encountered a fundamental split in how censorship middleboxes operate. Stateless ISP middleboxes inspect single packets for plaintext SNI hostnames and can be defeated by TCP/TLS desynchronization (ByeDPI / ciadpi).",
+      "Enterprise next-generation firewalls (Fortinet FortiGate, Cisco Firepower), however, maintain full TCP connection state. They reassemble fragmented TCP segments, normalize TLS handshakes, and block unknown or un-reassemblable SSL traffic by default.",
+      "To solve both environments without forcing users into slow commercial VPNs, NetFreedom orchestrates a multi-mode TUN-to-SOCKS5 architecture via hev-socks5-tunnel (lwIP C coroutines) paired with a built-in mapdns fake-IP resolver (198.18.0.2). Fake-IP resolution prevents plaintext DNS leaks to campus resolvers and eliminates timeouts caused by dead dual-stack IPv6 (AAAA) routes.",
+      "Users can run serverless ByeDPI Desync for maximum direct speed, pure-Rust boringtun (Cloudflare WARP) for full WireGuard encryption, or Hybrid Mode chaining ByeDPI in front of WARP, backed by an OS-level hardware killswitch (nftables on Linux, WFP on Windows) and Android VpnService."
+    ],
+    keyTakeaways: [
+      "Stateless packet desync (ByeDPI) defeats ISP SNI inspection with zero proxy overhead, but stateful enterprise firewalls reassemble TCP streams.",
+      "Built-in mapdns (198.18.0.2) fake-IP resolution eliminates campus DNS leaks and broken IPv6 AAAA hangs.",
+      "Chaining ByeDPI with pure-Rust boringtun WireGuard and OS-level killswitches (nftables/WFP) provides resilient connectivity across Android, Linux, Windows, and Apple."
+    ],
+    tags: ["Networking", "Rust", "WireGuard", "DPI", "Android VpnService", "NetFreedom"]
+  },
+  {
+    id: "mv3-iso-bmff-dual-track-muxer",
+    slug: "manifest-v3-iso-bmff-dual-track-muxing",
+    title: "Porting Mobile Media Sniffing to Manifest V3: Pure-JS ISO-BMFF Dual-Track Muxing Without FFmpeg",
+    date: "November 2026",
+    category: "Architecture",
+    readTime: "7 min read",
+    summary: "How Downloader Extension reverse-engineered Soul Browser's fMP4 stream reassembly and implemented box-level ISO-BMFF video+audio muxing inside a Chrome Manifest V3 Offscreen Document.",
+    content: [
+      "Modern adaptive streaming platforms deliver 1080p/4K video and AAC audio in separate CMAF (fragmented MP4) HLS playlists, often protected by strict Referer and Origin checks that return 403 Forbidden to external downloaders.",
+      "By analyzing Soul Browser's APK with REA (Reverse Engineer Anything), we ported its request classifier and dual-track muxer into pure browser JavaScript under Chrome's Manifest V3 constraints—without bundling heavy WebAssembly FFmpeg.",
+      "In the MV3 Offscreen Document (hls_stream_muxer.js), the muxer parses binary ISO-BMFF boxes directly in ArrayBuffers: it extracts the audio trak and trex boxes from the audio init.mp4, rewrites track_id = 2 across trak, trex, and every incoming audio fragment's tfhd box, and interleaves video and audio segments into a compliant .mp4.",
+      "To defeat anti-hotlink CDNs inside the browser sandbox, the service worker uses declarativeNetRequestWithHostAccess to replay authentic session Referer headers and strip Origin headers on demand, paired with AbortController for instant multi-chunk cancellation."
+    ],
+    keyTakeaways: [
+      "ISO-BMFF box-level manipulation (moov, trak, trex, tfhd) in ArrayBuffers enables zero-dependency video+audio muxing in the browser.",
+      "Manifest V3 Offscreen Documents provide a clean DOM/ArrayBuffer execution context for heavy binary stream assembly.",
+      "declarativeNetRequestWithHostAccess cleanly resolves CDN 403 anti-hotlinking without disabling browser security."
+    ],
+    tags: ["Browser Extension", "Manifest V3", "ISO-BMFF", "HLS", "Reverse Engineering"]
+  },
+  {
+    id: "chaquopy-android-python-scraper-sentinel",
+    slug: "embedding-python-android-apk-chaquopy-sentinel",
+    title: "Embedding Python in a Standalone Android APK with Chaquopy & Daily Scraper Sentinels",
+    date: "November 2026",
+    category: "DevOps",
+    readTime: "6 min read",
+    summary: "Shipping Manhua-extractor as a 100% standalone Android APK with embedded Python via Chaquopy, sequential multi-volume backup, and automated daily GitHub Actions scraper health checks.",
+    content: [
+      "Most Python-based media extractors require a PC, Termux, or a self-hosted Docker server. For Manhua-extractor v1.3.1, we wanted a zero-setup standalone Android APK that runs the full FastAPI + curl_cffi extraction engine natively on-device.",
+      "Using Chaquopy, we embedded the Python 3.11 runtime and native dependencies directly inside the Android APK, exposing the local FastAPI web UI and OPDS v1.2 catalog server without requiring Termux or root access.",
+      "Because mobile scrapers break silently when upstream sites change their DOM or Cloudflare rules, we built a Daily Scraper Sentinel workflow in GitHub Actions that runs 91 automated unit and extractor checks on schedule to catch regressions early.",
+      "We also added 1.5 GB sequential multi-volume backup archives, 128-bit pHash ad-panel trimming, and an E-Ink gutter slicer so downloaded chapters render cleanly on both phones and Kindle devices."
+    ],
+    keyTakeaways: [
+      "Chaquopy allows shipping full Python FastAPI backends inside standalone Android APKs with native UI integration.",
+      "Scheduled CI scraper sentinels (GitHub Actions + pytest) detect upstream site layout changes before users hit broken extractors.",
+      "Perceptual hashing (128-bit pHash) and whitespace gutter slicing automate ad removal and E-Ink formatting offline."
+    ],
+    tags: ["Android", "Chaquopy", "Python", "CI/CD", "FastAPI", "Testing"]
+  },
+  {
     id: "cloudflare-bypass-ja3-tls-sidecars",
     slug: "bypassing-cloudflare-anti-bot-ja3-tls-sidecars",
     title: "Bypassing Cloudflare Anti-Bot Defenses: JA3 TLS Fingerprinting, HTTP/2 Framing, and Sidecar Automation",
