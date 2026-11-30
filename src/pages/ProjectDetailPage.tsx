@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { projectsData } from '../data/projects';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Play, Image as ImageIcon, Layers, X, Maximize2 } from 'lucide-react';
 import { ProjectMockup } from '../components/ProjectMockup';
+
+type MediaTab = 'screenshots' | 'video' | 'architecture';
 
 export const ProjectDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -11,6 +13,22 @@ export const ProjectDetailPage: React.FC = () => {
   if (!project) {
     return <Navigate to="/projects" replace />;
   }
+
+  const hasScreenshots = Boolean(project.screenshots && project.screenshots.length > 0);
+  const hasVideo = Boolean(project.demoVideo);
+  const defaultTab: MediaTab = hasScreenshots ? 'screenshots' : (hasVideo ? 'video' : 'architecture');
+
+  const [activeTab, setActiveTab] = useState<MediaTab>(defaultTab);
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  useEffect(() => {
+    setActiveTab(defaultTab);
+    setSelectedIdx(0);
+    setLightboxOpen(false);
+  }, [id, defaultTab]);
+
+  const currentShot = hasScreenshots ? project.screenshots![selectedIdx] || project.screenshots![0] : null;
 
   return (
     <div className="space-y-10">
@@ -25,17 +43,12 @@ export const ProjectDetailPage: React.FC = () => {
         </Link>
       </div>
 
-      {/* Visual Mockup Header */}
-      <div className="rounded-lg overflow-hidden border border-dashed border-zinc-200 dark:border-zinc-800 shadow-sm">
-        <ProjectMockup projectId={project.id} />
-      </div>
-
-      {/* Title & Metadata */}
+      {/* Title & Executive Summary Header */}
       <div className="border-b border-dashed border-zinc-200 dark:border-zinc-800 pb-6 space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
           <span className="capitalize">{project.category.replace('_', ' / ')}</span>
-          <span className="px-2 py-0.5 rounded border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50">
-            {project.status === 'in_progress' ? 'Status: In Progress' : (project.period || 'Status: Completed')}
+          <span className="px-2.5 py-0.5 rounded-full border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50">
+            {project.statusLabel || (project.status === 'in_progress' ? 'In Progress' : (project.period || 'Completed'))}
           </span>
         </div>
 
@@ -51,14 +64,14 @@ export const ProjectDetailPage: React.FC = () => {
           {project.summary}
         </p>
 
-        {/* Links */}
+        {/* Action Links */}
         <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono">
           {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-navy dark:text-blue-400 hover:text-navy-hover dark:hover:text-blue-300 underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 hover:decoration-navy dark:hover:decoration-blue-400 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-dashed border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:border-navy dark:hover:border-blue-400 transition-colors"
             >
               <span>GitHub Repository</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -69,14 +82,135 @@ export const ProjectDetailPage: React.FC = () => {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-navy dark:text-blue-400 hover:text-navy-hover dark:hover:text-blue-300 underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 hover:decoration-navy dark:hover:decoration-blue-400 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
             >
-              <span>Live Deployment</span>
+              <span>Live / Releases</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           )}
         </div>
       </div>
+
+      {/* Product Media Showcase (Screenshots / Demo Video / Interactive Architecture) */}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold">
+            Product Showcase & Demo
+          </h2>
+          <div className="flex items-center gap-1.5 text-xs font-mono">
+            {hasScreenshots && (
+              <button
+                onClick={() => setActiveTab('screenshots')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full transition-colors ${
+                  activeTab === 'screenshots'
+                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-medium'
+                    : 'bg-zinc-100 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                }`}
+              >
+                <ImageIcon className="w-3 h-3" />
+                <span>Screenshots ({project.screenshots!.length})</span>
+              </button>
+            )}
+            {hasVideo && (
+              <button
+                onClick={() => setActiveTab('video')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full transition-colors ${
+                  activeTab === 'video'
+                    ? 'bg-emerald-600 text-white font-medium'
+                    : 'bg-zinc-100 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                }`}
+              >
+                <Play className="w-3 h-3 fill-current" />
+                <span>Demo Video</span>
+              </button>
+            )}
+            <button
+              onClick={() => setActiveTab('architecture')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full transition-colors ${
+                activeTab === 'architecture'
+                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-medium'
+                  : 'bg-zinc-100 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+              }`}
+            >
+              <Layers className="w-3 h-3" />
+              <span>Architecture Preview</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="rounded-lg overflow-hidden border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-950 shadow-sm">
+          {activeTab === 'screenshots' && currentShot && (
+            <div>
+              <div className="relative group cursor-pointer" onClick={() => setLightboxOpen(true)}>
+                <img
+                  src={currentShot.url}
+                  alt={currentShot.caption}
+                  className="w-full max-h-[520px] object-contain mx-auto bg-zinc-950"
+                />
+                <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-black/75 text-white text-[11px] font-mono inline-flex items-center gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
+                  <Maximize2 className="w-3 h-3" />
+                  <span>Click to enlarge</span>
+                </div>
+              </div>
+              <div className="px-4 py-2.5 bg-zinc-900/90 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span className="text-xs font-mono text-zinc-300">{currentShot.caption}</span>
+                {project.screenshots!.length > 1 && (
+                  <div className="flex items-center gap-2 overflow-x-auto py-1">
+                    {project.screenshots!.map((shot, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setSelectedIdx(idx)}
+                        className={`w-14 h-9 rounded overflow-hidden border-2 transition-all shrink-0 ${
+                          idx === selectedIdx
+                            ? 'border-emerald-400 opacity-100'
+                            : 'border-zinc-700 opacity-60 hover:opacity-100'
+                        }`}
+                      >
+                        <img src={shot.url} alt={shot.caption} className="w-full h-full object-cover" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'video' && project.demoVideo && (
+            <div className="bg-black">
+              <video
+                src={project.demoVideo}
+                controls
+                playsInline
+                preload="metadata"
+                className="w-full max-h-[520px] mx-auto"
+              />
+            </div>
+          )}
+
+          {activeTab === 'architecture' && (
+            <ProjectMockup projectId={project.id} />
+          )}
+        </div>
+      </section>
+
+      {/* Key Metrics Strip */}
+      {project.metrics && project.metrics.length > 0 && (
+        <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {project.metrics.map((m, idx) => (
+            <div
+              key={idx}
+              className="border border-dashed border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-[#18191e]/60 p-3.5 rounded-lg"
+            >
+              <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                {m.label}
+              </div>
+              <div className="text-sm sm:text-base font-serif font-semibold text-zinc-900 dark:text-zinc-100 mt-1">
+                {m.value}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
 
       {/* Technologies */}
       <section className="space-y-2">
@@ -95,30 +229,30 @@ export const ProjectDetailPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Problem & Solution */}
+      {/* Problem & How We Solved It */}
       <section className="border-t border-dashed border-zinc-200 dark:border-zinc-800 pt-6 space-y-4">
         <h2 className="text-xl sm:text-2xl font-serif italic text-zinc-900 dark:text-zinc-100">
-          Problem & Implementation
+          Problem & How We Solved It
         </h2>
-        <div className="space-y-3 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-          <div className="border border-dashed border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-[#18191e]/50 p-4 rounded-lg">
-            <span className="font-semibold text-zinc-900 dark:text-zinc-100 font-mono text-xs block mb-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+          <div className="border border-dashed border-amber-300/60 dark:border-amber-800/60 bg-amber-50/40 dark:bg-amber-950/10 p-4 rounded-lg">
+            <span className="font-semibold text-amber-700 dark:text-amber-400 font-mono text-xs block mb-1.5">
               THE PROBLEM
             </span>
             <span>{project.problem}</span>
           </div>
-          <div className="border border-dashed border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-[#18191e]/50 p-4 rounded-lg">
-            <span className="font-semibold text-zinc-900 dark:text-zinc-100 font-mono text-xs block mb-1">
-              THE SOLUTION
+          <div className="border border-dashed border-emerald-300/60 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/10 p-4 rounded-lg">
+            <span className="font-semibold text-emerald-700 dark:text-emerald-400 font-mono text-xs block mb-1.5">
+              HOW WE SOLVED IT
             </span>
             <span>{project.solution}</span>
           </div>
-          <div className="border border-dashed border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-[#18191e]/50 p-4 rounded-lg">
-            <span className="font-semibold text-zinc-900 dark:text-zinc-100 font-mono text-xs block mb-1">
-              MY ENGINEERING ROLE
-            </span>
-            <span>{project.myRole}</span>
-          </div>
+        </div>
+        <div className="border border-dashed border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-[#18191e]/50 p-4 rounded-lg text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+          <span className="font-semibold text-zinc-900 dark:text-zinc-100 font-mono text-xs block mb-1">
+            MY ENGINEERING ROLE
+          </span>
+          <span>{project.myRole}</span>
         </div>
       </section>
 
@@ -158,46 +292,44 @@ export const ProjectDetailPage: React.FC = () => {
             Engineering Decisions
           </h2>
           <div className="space-y-3 text-xs leading-relaxed">
-            {project.engineeringDecisions.map((decision, idx) => (
+            {project.engineeringDecisions.map((dec, idx) => (
               <div
                 key={idx}
-                className="border border-dashed border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-[#18191e]/50 p-4 rounded-lg space-y-1"
+                className="border border-dashed border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-[#18191e]/50 p-4 rounded-lg"
               >
-                <div className="font-semibold text-zinc-900 dark:text-zinc-100 font-mono text-xs">
-                  {decision.title}
-                </div>
-                <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                  {decision.description}
-                </p>
+                <h3 className="font-semibold text-zinc-900 dark:text-zinc-100 font-serif text-sm mb-1">
+                  {dec.title}
+                </h3>
+                <p className="text-zinc-600 dark:text-zinc-400">{dec.description}</p>
               </div>
             ))}
           </div>
         </section>
       )}
 
-      {/* Challenges & Break-Fix Logs */}
+      {/* Technical Challenges & Resolutions */}
       {project.challenges && project.challenges.length > 0 && (
         <section className="border-t border-dashed border-zinc-200 dark:border-zinc-800 pt-6 space-y-3">
           <h2 className="text-xl sm:text-2xl font-serif italic text-zinc-900 dark:text-zinc-100">
-            What Broke & How It Was Resolved
+            Challenges & Resolutions
           </h2>
           <div className="space-y-3 text-xs leading-relaxed">
             {project.challenges.map((item, idx) => (
               <div
                 key={idx}
-                className="border-l-2 border-navy dark:border-blue-400 pl-4 py-2 border-y border-r border-dashed border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-[#18191e]/50 rounded-r-lg space-y-1"
+                className="border border-dashed border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-[#18191e]/50 p-4 rounded-lg space-y-2"
               >
-                <div className="text-zinc-800 dark:text-zinc-200">
-                  <strong className="text-zinc-900 dark:text-zinc-100 font-semibold font-mono text-xs block mb-0.5">
-                    SYMPTOM / CHALLENGE
-                  </strong>
-                  {item.challenge}
+                <div>
+                  <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 mr-1.5">
+                    Challenge:
+                  </span>
+                  <span className="text-zinc-700 dark:text-zinc-300">{item.challenge}</span>
                 </div>
-                <div className="text-zinc-600 dark:text-zinc-400 pt-1">
-                  <strong className="text-zinc-800 dark:text-zinc-300 font-medium font-mono text-xs block mb-0.5">
-                    RESOLUTION
-                  </strong>
-                  {item.resolution}
+                <div>
+                  <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 mr-1.5">
+                    Resolution:
+                  </span>
+                  <span className="text-zinc-600 dark:text-zinc-400">{item.resolution}</span>
                 </div>
               </div>
             ))}
@@ -205,44 +337,60 @@ export const ProjectDetailPage: React.FC = () => {
         </section>
       )}
 
-      {/* What Was Learned */}
+      {/* Key Takeaways */}
       {project.whatILearned && project.whatILearned.length > 0 && (
-        <section className="border-t border-dashed border-zinc-200 dark:border-zinc-800 pt-6 space-y-3">
+        <section className="border-t border-dashed border-zinc-200 dark:border-zinc-800 pt-6 space-y-2">
           <h2 className="text-xl sm:text-2xl font-serif italic text-zinc-900 dark:text-zinc-100">
-            Key Learnings
+            Key Takeaways
           </h2>
-          <ul className="space-y-1.5 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
-            {project.whatILearned.map((learning, idx) => (
+          <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 pt-1">
+            {project.whatILearned.map((point, idx) => (
               <li key={idx} className="flex items-start gap-2">
-                <span className="text-zinc-400 dark:text-zinc-600 font-mono">—</span>
-                <span>{learning}</span>
+                <span className="font-mono text-zinc-400 dark:text-zinc-500 mt-0.5">→</span>
+                <span>{point}</span>
               </li>
             ))}
           </ul>
         </section>
       )}
 
-      {/* Bottom Nav */}
-      <div className="border-t border-dashed border-zinc-200 dark:border-zinc-800 pt-6 flex items-center justify-between text-xs font-mono">
-        <Link
-          to="/projects"
-          className="text-navy dark:text-blue-400 hover:text-navy-hover dark:hover:text-blue-300 inline-flex items-center gap-1 underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 hover:decoration-navy dark:hover:decoration-blue-400"
+      {/* Verified Facts */}
+      {project.verifiedFacts && project.verifiedFacts.length > 0 && (
+        <section className="border-t border-dashed border-zinc-200 dark:border-zinc-800 pt-6">
+          <div className="border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18191e]/40 p-4 rounded-lg space-y-2">
+            <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+              Verified Scope & Deliverables
+            </h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+              {project.verifiedFacts.map((fact, idx) => (
+                <li key={idx} className="flex items-center gap-1.5">
+                  <span className="text-emerald-500">✓</span>
+                  <span>{fact}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* Lightbox Modal */}
+      {lightboxOpen && currentShot && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setLightboxOpen(false)}
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>All Projects</span>
-        </Link>
-        {project.githubUrl && (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-zinc-600 dark:text-zinc-400 hover:text-navy dark:hover:text-blue-400 inline-flex items-center gap-1"
+          <button
+            onClick={() => setLightboxOpen(false)}
+            className="absolute top-4 right-4 p-2 rounded-full bg-zinc-800 text-white hover:bg-zinc-700"
           >
-            <span>GitHub</span>
-            <ArrowUpRight className="w-3 h-3 text-zinc-400 dark:text-zinc-500" />
-          </a>
-        )}
-      </div>
+            <X className="w-5 h-5" />
+          </button>
+          <div className="max-w-5xl w-full space-y-3" onClick={(e) => e.stopPropagation()}>
+            <img src={currentShot.url} alt={currentShot.caption} className="w-full max-h-[82vh] object-contain rounded-lg" />
+            <p className="text-center text-xs font-mono text-zinc-300">{currentShot.caption}</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

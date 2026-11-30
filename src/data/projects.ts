@@ -12,6 +12,16 @@ export const projectsData: Project[] = [
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/CloudArena",
     liveUrl: "https://gdg-cloudarena.web.app",
+    coverImage: "/projects/cloudarena/preview.png",
+    screenshots: [
+      { url: "/projects/cloudarena/preview.png", caption: "CloudArena Live Kubernetes Chaos Arena & SRE Incident Dashboard" }
+    ],
+    metrics: [
+      { label: "Cluster Runtime", value: "k3d / k3s" },
+      { label: "Auth Security", value: "HMAC-SHA256" },
+      { label: "AI Mentor", value: "Google Gemini" },
+      { label: "Deployment", value: "Live Web App" }
+    ],
     technologies: ["Kubernetes", "Docker", "k3d", "Python", "Google Gemini AI", "Redis", "Nginx", "React", "HMAC-SHA256"],
     summary: "CloudArena is an AI-powered Kubernetes incident-response sandbox and SRE chaos simulator designed to safely simulate real-world infrastructure failures (pod crashes, node pressure, network latency) and evaluate automated remediation workflows with Google Gemini AI incident mentorship.",
     problem: "Learning Kubernetes failure recovery usually requires risking live production clusters or paying cloud bills for managed Kubernetes nodes. There was a clear need for a reproducible local testing ground where failure scenarios can be triggered programmatically and remediated.",
@@ -72,6 +82,19 @@ export const projectsData: Project[] = [
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/Taarak",
     liveUrl: "https://taakrak-d9ed0.web.app",
+    coverImage: "https://raw.githubusercontent.com/AdityaPatra-dev/Taarak/master/assets/readme/taarak-hero-3d.svg",
+    screenshots: [
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Taarak/master/assets/readme/taarak-hero-3d.svg", caption: "TAARAK — Offline-First Disaster Preparedness & Emergency Response Platform" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Taarak/master/assets/readme/architecture-isometric-3d.svg", caption: "Isometric System Architecture (Flutter + Drift SQLite + Firebase + OSRM)" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Taarak/master/assets/readme/risk-pipeline-flow.svg", caption: "Multi-Source Risk Scoring & Alert Dispatch Pipeline" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Taarak/master/assets/readme/offline-sync-lifecycle.svg", caption: "Offline-First Local Mutation & Background Sync Lifecycle" }
+    ],
+    metrics: [
+      { label: "Automated Tests", value: "440 Passing" },
+      { label: "Offline Engine", value: "Drift / SQLite" },
+      { label: "Routing", value: "OSRM Engine" },
+      { label: "Hackathon", value: "SIH 2026" }
+    ],
     technologies: ["Flutter", "Dart", "Riverpod", "go_router", "Drift / SQLite", "Firebase Auth", "Firestore", "OSRM"],
     summary: "TAARAK was developed for Smart India Hackathon 2026 (Problem Statement SIH26191). Engineered an offline-first disaster response mobile platform in Flutter and Dart, focusing on reliable offline data capture, cryptographic state sync, and road network routing.",
     problem: "Citizens and first responders operating in remote or disaster-struck areas often experience total cellular outages. Standard mobile applications freeze or lose unsynced submissions when network connectivity drops.",
@@ -131,6 +154,21 @@ export const projectsData: Project[] = [
     period: "2026",
     githubUrl: "https://github.com/AdityaPatra-dev/subtitle_generator",
     liveUrl: "https://github.com/AdityaPatra-dev/subtitle_generator/releases",
+    coverImage: "https://raw.githubusercontent.com/AdityaPatra-dev/subtitle_generator/main/docs/images/04_live_pipeline.png",
+    screenshots: [
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/subtitle_generator/main/docs/images/04_live_pipeline.png", caption: "Live Multi-Stage ASR & Translation Pipeline Execution" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/subtitle_generator/main/docs/images/01_home_generate.png", caption: "Home Workspace — Video Ingestion & Language Selection" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/subtitle_generator/main/docs/images/02_video_selected.png", caption: "Media Inspection & Audio Track Extraction" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/subtitle_generator/main/docs/images/03_profiles_strategy.png", caption: "BYOK Provider Strategy & Broadcast Compliance Profiles" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/subtitle_generator/main/docs/images/05_runs_resume.png", caption: "Resumable Run History & Checkpoint Recovery" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/subtitle_generator/main/docs/animations/pipeline_flow.svg", caption: "Silence-Aware VAD & Sliding-Window Translation Flow" }
+    ],
+    metrics: [
+      { label: "ASR Engines", value: "Deepgram / Groq / Gemini" },
+      { label: "Loudness Spec", value: "EBU R128" },
+      { label: "Subtitle Spec", value: "Netflix / BBC" },
+      { label: "Key Storage", value: "HW Keystore" }
+    ],
     technologies: ["Flutter", "Dart", "FFmpeg", "Deepgram Nova-3", "Groq Whisper Large-v3", "Google Gemini 2.5 Flash", "Drift / SQLite", "Riverpod", "Linux Desktop", "Android"],
     summary: "SubtitleGen AI is a production-grade, privacy-first cross-platform application (Android, Linux desktop) engineered to generate broadcast-quality subtitles (.srt / .vtt) from long-form audio and video (from 30s clips up to 3+ hour films). Integrates deterministic Edge media DSP (FFmpeg EBU R128 loudness normalization and silence-aware VAD chunking) with cloud ASR (Deepgram Nova-3, Groq Whisper Large-v3, Gemini 2.5 Flash) and contextual LLM translation.",
     problem: "Transcribing long audio/video files (>25MB) using standard speech-to-text APIs fails due to provider payload limits. Naive time-based chunking cuts words or sentences in half, causing catastrophic transcription hallucination and out-of-sync subtitle timestamps.",
@@ -190,6 +228,12 @@ export const projectsData: Project[] = [
     statusLabel: "Active ⚡",
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/DeployHub",
+    metrics: [
+      { label: "Control Plane", value: "FastAPI" },
+      { label: "Orchestration", value: "Kubernetes" },
+      { label: "Trigger", value: "GitHub Webhooks" },
+      { label: "Container Build", value: "Docker Engine" }
+    ],
     technologies: ["Python", "Kubernetes", "Docker", "FastAPI", "GitHub Webhooks", "CI/CD", "Cloud Native"],
     summary: "DeployHub is an automated self-service deployment platform designed to simplify deploying containerized applications to Kubernetes directly from GitHub repositories, handling image building, manifest generation, and rollout orchestration.",
     problem: "Managing Kubernetes YAML manifests, ingress configurations, and container builds for every internal service creates excessive friction for developers who simply want to push code to Git and see it live.",
@@ -294,6 +338,21 @@ export const projectsData: Project[] = [
     statusLabel: "Active · v1.0.19",
     period: "2026",
     githubUrl: "https://github.com/AdityaPatra-dev/NetFreedom",
+    liveUrl: "https://github.com/AdityaPatra-dev/NetFreedom/releases/latest",
+    coverImage: "/projects/netfreedom/dashboard.jpg",
+    demoVideo: "/projects/netfreedom/demo.mp4",
+    screenshots: [
+      { url: "/projects/netfreedom/dashboard.jpg", caption: "NetFreedom Desktop Dashboard — Disconnected & Mode Selection" },
+      { url: "/projects/netfreedom/dpi_lab.jpg", caption: "DPI Evasion Lab — TCP/TLS Desync & SNI Split Configuration" },
+      { url: "/projects/netfreedom/diagnostics.jpg", caption: "Live Network Telemetry & Middlebox Diagnostics" },
+      { url: "/projects/netfreedom/android.png", caption: "NetFreedom Android App (Active VpnService Tunnel)" }
+    ],
+    metrics: [
+      { label: "Latest Release", value: "v1.0.19" },
+      { label: "Platforms", value: "Android / Desktop / Apple" },
+      { label: "Core Stack", value: "Rust + C99" },
+      { label: "Fake-IP DNS", value: "mapdns 198.18.0.2" }
+    ],
     technologies: ["Rust", "WireGuard (boringtun)", "ByeDPI (ciadpi)", "hev-socks5-tunnel", "Tauri v2", "Android VpnService", "Jetpack Compose", "nftables / WFP", "React 19", "TypeScript"],
     summary: "NetFreedom is a cross-platform privacy, security, and anti-censorship connectivity platform engineered for hostile enterprise and campus Wi-Fi networks facing Deep Packet Inspection (DPI), DNS tampering, broken IPv6 routes, and ICMP blackholes. It orchestrates serverless ByeDPI desynchronization, Cloudflare WARP via pure-Rust boringtun WireGuard, and a hybrid chaining mode across Android, Linux, Windows, and Apple.",
     problem: "Commercial VPNs route traffic through central servers with bandwidth caps and subscription fees, and are often blocked outright by enterprise/campus DPI firewalls or fail on broken dual-stack IPv6 networks.",
@@ -353,6 +412,18 @@ export const projectsData: Project[] = [
     statusLabel: "Active ⚡",
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/universal-file-studio",
+    coverImage: "https://raw.githubusercontent.com/AdityaPatra-dev/universal-file-studio/main/assets/hero-3d-studio.svg",
+    screenshots: [
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/universal-file-studio/main/assets/hero-3d-studio.svg", caption: "Universal File Studio — Local-First 9-Engine Conversion Studio" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/universal-file-studio/main/assets/pipeline-flow-3d.svg", caption: "Multi-Engine Conversion Graph & WebSocket Progress Pipeline" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/universal-file-studio/main/assets/hud-stats-3d.svg", caption: "9 Integrated CLI Engines (FFmpeg, ImageMagick, Pandoc, LibreOffice, Tesseract, QPDF, Ghostscript, Poppler, 7-Zip)" }
+    ],
+    metrics: [
+      { label: "CLI Engines", value: "9 Integrated" },
+      { label: "Execution", value: "100% Local" },
+      { label: "Realtime", value: "WebSockets" },
+      { label: "Backend", value: "FastAPI" }
+    ],
     technologies: ["Python", "FastAPI", "WebSockets", "FFmpeg", "ImageMagick", "Pandoc", "Tesseract OCR", "QPDF", "Ghostscript", "Poppler", "7-Zip"],
     summary: "Universal File Studio is a local-first, privacy-conscious file conversion and processing engine powered by 9 industry-standard CLI engines. Features real-time WebSocket progress, dark-mode GUI, standalone CLI runner, and isolated local sandboxing.",
     problem: "Most online file conversion tools compromise user privacy by uploading sensitive documents to third-party cloud servers, while imposing file size limits and slow batch speeds.",
@@ -434,6 +505,19 @@ export const projectsData: Project[] = [
     statusLabel: "Active ⚡",
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/Novels-World",
+    coverImage: "/projects/novels-world/browse.jpg",
+    screenshots: [
+      { url: "/projects/novels-world/browse.jpg", caption: "Browse Multi-Template Novel Sources (31+ Extractors)" },
+      { url: "/projects/novels-world/library.jpg", caption: "Offline Library & Reading Progress Tracking" },
+      { url: "/projects/novels-world/details.jpg", caption: "Novel Details, Chapter Index & Metadata" },
+      { url: "/projects/novels-world/downloads.jpg", caption: "Background Chapter Caching & Offline Downloads" }
+    ],
+    metrics: [
+      { label: "Sources", value: "31+ Extractors" },
+      { label: "TTS Engines", value: "Kokoro / Piper / Sherpa" },
+      { label: "Distribution", value: "Docker Hub" },
+      { label: "Framework", value: "Flutter / Dart" }
+    ],
     technologies: ["Flutter", "Dart", "Docker", "Docker Compose", "JA3 TLS Bypass", "ExoPlayer", "MPEG Trimming", "Offline Storage", "TTS (Kokoro/Piper/Sherpa)"],
     summary: "A modern, high-performance offline web novel reader and studio-grade AI audiobook streaming application built in Flutter and Dart. Published as a production Docker container (adityapatra/novels-world), featuring 31+ catalog sources, JA3 TLS Cloudflare clearance, and a sample-accurate 0ms gapless audio engine.",
     problem: "Web novel reading across fragmented ad-filled websites breaks during offline commutes, while conventional mobile TTS adds jarring 1.5-second pauses between every sentence due to decoder teardowns and silent MPEG frames.",
@@ -485,6 +569,17 @@ export const projectsData: Project[] = [
     statusLabel: "Active ⚡",
     period: "2024 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/DSA",
+    coverImage: "https://raw.githubusercontent.com/AdityaPatra-dev/DSA/main/assets/banner.svg",
+    screenshots: [
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/DSA/main/assets/banner.svg", caption: "Automated DSA & Competitive Programming Vault" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/DSA/main/assets/card_leetcode.svg", caption: "Live LeetCode, Codeforces & CodeChef Telemetry Card" }
+    ],
+    metrics: [
+      { label: "Platforms", value: "5 Tracked" },
+      { label: "Languages", value: "C++ / C / Python" },
+      { label: "Sync", value: "GitHub Actions" },
+      { label: "Visuals", value: "Dynamic SVGs" }
+    ],
     technologies: ["C++", "C", "Python", "Data Structures", "Algorithms", "GitHub Actions Automation", "Markdown"],
     summary: "An automated data structures, algorithms, and competitive programming repository in C++ and C. Integrates GitHub Actions pipelines to dynamically track and render live coding activity across LeetCode, Codeforces, CodeChef, and HackerRank with real-time heatmaps.",
     problem: "Tracking algorithmic progress across multiple competitive programming platforms often results in scattered solutions and inconsistent documentation of problem patterns.",
@@ -522,6 +617,20 @@ export const projectsData: Project[] = [
     statusLabel: "Active ⚡",
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/Manhua-extractor",
+    liveUrl: "https://github.com/AdityaPatra-dev/Manhua-extractor/releases",
+    coverImage: "https://raw.githubusercontent.com/AdityaPatra-dev/Manhua-extractor/main/docs/images/saved_library.jpg",
+    screenshots: [
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Manhua-extractor/main/docs/images/saved_library.jpg", caption: "Saved Offline Manga/Manhua Library & Multi-Volume Sync" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Manhua-extractor/main/docs/images/series_details.jpg", caption: "Series Metadata, Chapter Selection & Extraction Status" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Manhua-extractor/main/docs/images/downloader_config.jpg", caption: "Downloader Engine Configuration & WebP/CBZ Compiler" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Manhua-extractor/main/docs/images/navigation_drawer.jpg", caption: "Standalone Android App Navigation & OPDS Server Controls" }
+    ],
+    metrics: [
+      { label: "Latest Release", value: "v1.3.1 APK" },
+      { label: "Unit Tests", value: "91 Passing" },
+      { label: "Storage Savings", value: "52% WebP" },
+      { label: "Catalog", value: "OPDS v1.2" }
+    ],
     technologies: ["Python", "Docker", "Docker Compose", "FlareSolverr Sidecar", "curl_cffi (JA3 TLS)", "OPDS Server", "WebP", "Chaquopy", "CBZ / PDF"],
     summary: "A universal manga and manhua downloader and compiler featuring lossless WebP optimization, automatic chapter packaging into CBZ/PDF formats, an embedded OPDS library server, and official Docker Hub distribution (adityapatra/manhua-extractor) with FlareSolverr sidecar orchestration.",
     problem: "Preserving and reading web comics offline typically involves low-quality re-encodings, massive file sizes, broken image streams from aggressive anti-hotlink CDNs, and persistent Cloudflare Turnstile blocks.",
@@ -577,6 +686,18 @@ export const projectsData: Project[] = [
     statusLabel: "Completed ✅",
     period: "2026",
     githubUrl: "https://github.com/AdityaPatra-dev/Downloader_Extension",
+    coverImage: "https://raw.githubusercontent.com/AdityaPatra-dev/Downloader_Extension/main/assets/banner.svg",
+    screenshots: [
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Downloader_Extension/main/assets/banner.svg", caption: "Universal Media & File Downloader Manifest V3 Extension" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Downloader_Extension/main/assets/architecture.svg", caption: "Manifest V3 Service Worker, Offscreen & Content Script Architecture" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/Downloader_Extension/main/assets/muxer_flow.svg", caption: "In-Memory ISO-BMFF Dual-Track Muxer (fMP4 + AAC → .mp4)" }
+    ],
+    metrics: [
+      { label: "Standard", value: "Manifest V3" },
+      { label: "Muxer", value: "Pure-JS ISO-BMFF" },
+      { label: "Dependencies", value: "Zero FFmpeg" },
+      { label: "Browsers", value: "Chrome / Edge / Brave" }
+    ],
     technologies: ["JavaScript", "Chrome Manifest V3", "ISO-BMFF", "HLS.js", "declarativeNetRequest", "Offscreen API", "Service Workers"],
     summary: "A zero-native-dependency Manifest V3 browser extension for Chrome, Edge, Brave, Opera, Vivaldi, and Arc that brings Soul Browser's media sniffing, anti-hotlink header replay, and dual-track HLS/DASH stream reassembly to desktop browsers.",
     problem: "Modern adaptive streaming sites split video and AAC audio into separate CMAF/fMP4 playlists protected by Referer/Origin checks, forcing desktop users to rely on external CLI tools like FFmpeg or yt-dlp.",
@@ -631,6 +752,12 @@ export const projectsData: Project[] = [
     statusLabel: "Active ⚡",
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/gemeni-smart-note",
+    coverImage: "https://raw.githubusercontent.com/AdityaPatra-dev/gemeni-smart-note/main/assets/hero-banner.svg",
+    screenshots: [
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/gemeni-smart-note/main/assets/hero-banner.svg", caption: "Gemini Smart Note — AI Study Assistant & Document Synthesis" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/gemeni-smart-note/main/assets/workflow-3d.svg", caption: "Contextual Prompt Chaining & Flashcard Generation Workflow" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/gemeni-smart-note/main/assets/terminal-demo.svg", caption: "Interactive Study Session & Markdown Export" }
+    ],
     technologies: ["JavaScript", "HTML5", "Google Gemini API", "CSS3", "Markdown", "Prompt Engineering"],
     summary: "An interactive, AI-assisted study assistant and smart note taking application powered by Google Gemini, designed to summarize technical lectures, extract key concepts, and provide contextual Q&A directly alongside notes.",
     problem: "Synthesizing extensive academic lecture notes and technical specifications requires manual outlining and repetitive concept verification.",
@@ -668,6 +795,18 @@ export const projectsData: Project[] = [
     statusLabel: "Active ⚡",
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/DevPulse",
+    coverImage: "/projects/devpulse/compose.png",
+    screenshots: [
+      { url: "/projects/devpulse/compose.png", caption: "DevPulse Docker Compose Multi-Service Incident Tracker" },
+      { url: "/projects/devpulse/aws_sg.png", caption: "Cloud Infrastructure & AWS Security Group Monitoring" },
+      { url: "/projects/devpulse/mobile.jpeg", caption: "Responsive Mobile Status & Incident View" }
+    ],
+    metrics: [
+      { label: "Backend", value: "Python" },
+      { label: "Containerization", value: "Docker Compose" },
+      { label: "Cloud", value: "AWS Monitoring" },
+      { label: "Schema", value: "Normalized Incidents" }
+    ],
     technologies: ["Python", "FastAPI", "Cloud Telemetry", "Status Monitoring", "Docker", "REST API"],
     summary: "A cloud incident and service status tracker designed to aggregate, observe, and alert on infrastructure outages and operational incidents across major cloud providers.",
     problem: "Detecting multi-cloud service disruptions often requires checking disparate vendor status dashboards independently, delaying incident response.",
@@ -746,6 +885,11 @@ export const projectsData: Project[] = [
     statusLabel: "Active ⚡",
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/AdityaPatra-dev",
+    coverImage: "https://raw.githubusercontent.com/AdityaPatra-dev/AdityaPatra-dev/main/assets/hero.svg",
+    screenshots: [
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/AdityaPatra-dev/main/assets/hero.svg", caption: "Automated GitHub Profile & Telemetry Header" },
+      { url: "https://raw.githubusercontent.com/AdityaPatra-dev/AdityaPatra-dev/main/assets/telemetry.svg", caption: "Multi-Cloud & CI/CD Telemetry Dashboard" }
+    ],
     technologies: ["Python", "GitHub Actions", "CI/CD", "SVG Generation", "Multi-Cloud Telemetry", "Mermaid"],
     summary: "The automated self-updating CI/CD telemetry engine that powers Aditya Patra's personal GitHub profile, generating dynamic 3D contribution matrix calendars, animated snake graphs, and multi-cloud status telemetries on schedule.",
     problem: "Maintaining an active developer profile usually requires manual updates that quickly become stale as new repositories, contributions, and certifications are added.",
@@ -783,6 +927,19 @@ export const projectsData: Project[] = [
     statusLabel: "Completed ✅",
     period: "2025",
     githubUrl: "https://github.com/AdityaPatra-dev/Youtube_Download",
+    coverImage: "/projects/youtube-download/home.jpg",
+    demoVideo: "/projects/youtube-download/demo.mp4",
+    screenshots: [
+      { url: "/projects/youtube-download/home.jpg", caption: "YouTube Media Extraction Engine — Home Interface" },
+      { url: "/projects/youtube-download/resolution.jpg", caption: "Dynamic Stream & Resolution Selector" },
+      { url: "/projects/youtube-download/progress.jpg", caption: "Parallel Playlist Extraction & Progress Telemetry" }
+    ],
+    metrics: [
+      { label: "Core Engine", value: "yt-dlp + FFmpeg" },
+      { label: "Automation", value: "PowerShell + Python" },
+      { label: "Mode", value: "Parallel Batch" },
+      { label: "Media", value: "Video + Audio" }
+    ],
     technologies: ["Python", "PowerShell", "yt-dlp", "FFmpeg", "Concurrency", "Automation"],
     summary: "An automated batch media downloader script engineered in Python and PowerShell, combining yt-dlp and FFmpeg to download playlists and audio tracks with concurrency and automated metadata tagging.",
     problem: "Downloading educational playlists and conference recordings manually or with unstable web downloaders leads to broken files, missing metadata, and slow sequential downloads.",
