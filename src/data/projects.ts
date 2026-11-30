@@ -335,7 +335,7 @@ export const projectsData: Project[] = [
     category: "software",
     featured: true,
     status: "completed",
-    statusLabel: "Active · v1.0.19",
+    statusLabel: "Active · v1.0.21",
     period: "2026",
     githubUrl: "https://github.com/AdityaPatra-dev/NetFreedom",
     liveUrl: "https://github.com/AdityaPatra-dev/NetFreedom/releases/latest",
@@ -348,7 +348,7 @@ export const projectsData: Project[] = [
       { url: "/projects/netfreedom/android.png", caption: "NetFreedom Android App (Active VpnService Tunnel)" }
     ],
     metrics: [
-      { label: "Latest Release", value: "v1.0.19" },
+      { label: "Latest Release", value: "v1.0.21" },
       { label: "Platforms", value: "Android / Desktop / Apple" },
       { label: "Core Stack", value: "Rust + C99" },
       { label: "Fake-IP DNS", value: "mapdns 198.18.0.2" }
@@ -412,6 +412,7 @@ export const projectsData: Project[] = [
     statusLabel: "Active ⚡",
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/universal-file-studio",
+    liveUrl: "https://github.com/AdityaPatra-dev/universal-file-studio/releases",
     coverImage: "https://raw.githubusercontent.com/AdityaPatra-dev/universal-file-studio/main/assets/hero-3d-studio.svg",
     screenshots: [
       { url: "https://raw.githubusercontent.com/AdityaPatra-dev/universal-file-studio/main/assets/hero-3d-studio.svg", caption: "Universal File Studio — Local-First 9-Engine Conversion Studio" },
@@ -505,6 +506,7 @@ export const projectsData: Project[] = [
     statusLabel: "Active ⚡",
     period: "2025 – 2026",
     githubUrl: "https://github.com/AdityaPatra-dev/Novels-World",
+    liveUrl: "https://github.com/AdityaPatra-dev/Novels-World/releases",
     coverImage: "/projects/novels-world/browse.jpg",
     demoVideo: "/projects/novels-world/demo.mp4",
     screenshots: [
@@ -931,6 +933,7 @@ export const projectsData: Project[] = [
     statusLabel: "Completed ✅",
     period: "2025",
     githubUrl: "https://github.com/AdityaPatra-dev/Youtube_Download",
+    liveUrl: "https://github.com/AdityaPatra-dev/Youtube_Download/releases",
     coverImage: "/projects/youtube-download/home.jpg",
     demoVideo: "/projects/youtube-download/demo.mp4",
     screenshots: [
