@@ -51,7 +51,7 @@ export const profileData: ProfileData = {
   youtubeUrl: "https://youtube.com/@Aditya_Learns_tech",
   hashnodeUrl: "https://hashnode.com/@AdityaPatra",
   instagramUrl: "https://www.instagram.com/adityapatradev/",
-  resumePdfUrl: "/AdityaPatra_CV.pdf",
+  resumePdfUrl: "/AdityaPatra_CV.pdf?v=20261206",
   mantra: "Build → Break → Learn → Automate → Ship → Repeat",
   shortBio: "2nd-year B.Tech CSE student at KIIT specializing in Cloud Infrastructure, DevOps, and Machine Learning Systems (MLOps). Passionate about container orchestration, Linux internals, resilient system architectures, and practical ML pipelines.",
   fullBio: [
