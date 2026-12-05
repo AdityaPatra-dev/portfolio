@@ -14,7 +14,7 @@ export const educationData: EducationData = {
   institution: "Kalinga Institute of Industrial Technology (KIIT)",
   degree: "Bachelor of Technology in Computer Science and Engineering (B.Tech CSE)",
   period: "2025 – 2029",
-  stage: "2nd Year · 3rd Semester",
+  stage: "2nd Year · 4th Semester",
   cgpa: "8.05 / 10.0",
   location: "Bhubaneswar, Odisha, India",
   coursework: [

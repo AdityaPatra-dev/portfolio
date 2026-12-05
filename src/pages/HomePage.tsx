@@ -55,7 +55,7 @@ export const HomePage: React.FC = () => {
           <div className="text-right pb-1">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono bg-zinc-100/90 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border border-dashed border-zinc-300 dark:border-zinc-700">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Open to Summer '26 Roles
+              Open to Summer '27 Roles
             </span>
           </div>
         </div>

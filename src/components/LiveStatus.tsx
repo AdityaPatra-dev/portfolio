@@ -39,7 +39,7 @@ export const LiveStatus: React.FC = () => {
       <div className="flex items-center gap-2">
         <span className="inline-block w-1.5 h-1.5 rounded-full bg-navy dark:bg-blue-400"></span>
         <span className="text-zinc-700 dark:text-zinc-300">
-          Available for Summer '26 Internships
+          Available for Summer '27 Internships
         </span>
       </div>
     </div>
