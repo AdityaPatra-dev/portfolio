@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { projectsData } from '../data/projects';
-import { ArrowLeft, ArrowUpRight, Play, Image as ImageIcon, Layers, X, Maximize2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Play, Image as ImageIcon, Layers, X, Maximize2, FileText, Download } from 'lucide-react';
 import { ProjectMockup } from '../components/ProjectMockup';
 
-type MediaTab = 'screenshots' | 'video' | 'architecture';
+type MediaTab = 'screenshots' | 'video' | 'whitepaper' | 'architecture';
 
 export const ProjectDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -88,6 +88,18 @@ export const ProjectDetailPage: React.FC = () => {
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           )}
+          {project.whitepaperUrl && (
+            <a
+              href={project.whitepaperUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-dashed border-blue-400/60 dark:border-blue-500/50 bg-blue-50/70 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 hover:border-blue-500 dark:hover:border-blue-400 transition-colors"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Technical Whitepaper (PDF)</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          )}
         </div>
       </div>
 
@@ -122,6 +134,19 @@ export const ProjectDetailPage: React.FC = () => {
               >
                 <Play className="w-3 h-3 fill-current" />
                 <span>Demo Video</span>
+              </button>
+            )}
+            {project.whitepaperUrl && (
+              <button
+                onClick={() => setActiveTab('whitepaper')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full transition-colors ${
+                  activeTab === 'whitepaper'
+                    ? 'bg-blue-600 text-white font-medium'
+                    : 'bg-zinc-100 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                }`}
+              >
+                <FileText className="w-3 h-3" />
+                <span>Whitepaper</span>
               </button>
             )}
             <button
@@ -183,6 +208,41 @@ export const ProjectDetailPage: React.FC = () => {
                 playsInline
                 preload="metadata"
                 className="w-full max-h-[520px] mx-auto"
+              />
+            </div>
+          )}
+
+          {activeTab === 'whitepaper' && project.whitepaperUrl && (
+            <div>
+              <div className="px-4 py-2.5 bg-zinc-900/90 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <span className="text-zinc-300 inline-flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5 text-blue-400" />
+                  <span>{project.title} — Technical Whitepaper</span>
+                </span>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={project.whitepaperUrl}
+                    download
+                    className="inline-flex items-center gap-1 text-zinc-300 hover:text-white transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download PDF</span>
+                  </a>
+                  <a
+                    href={project.whitepaperUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 transition-colors"
+                  >
+                    <span>Open in New Tab</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+              <iframe
+                src={project.whitepaperUrl}
+                title={`${project.title} Technical Whitepaper`}
+                className="w-full h-[560px] bg-white"
               />
             </div>
           )}
@@ -407,6 +467,7 @@ export const ProjectDetailPage: React.FC = () => {
                 <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
                   {project.screenshots ? `${project.screenshots.length} Screenshots` : 'Architecture Mockup'}
                   {project.demoVideo ? ' · Demo Video' : ''}
+                  {project.whitepaperUrl ? ' · Technical Whitepaper' : ''}
                 </span>
               </div>
             </div>
@@ -436,6 +497,17 @@ export const ProjectDetailPage: React.FC = () => {
                     className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:underline underline-offset-4"
                   >
                     <span>Live / Releases</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
+                {project.whitepaperUrl && (
+                  <a
+                    href={project.whitepaperUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline underline-offset-4"
+                  >
+                    <span>Technical Whitepaper</span>
                     <ArrowUpRight className="w-3 h-3" />
                   </a>
                 )}

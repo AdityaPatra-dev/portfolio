@@ -19,6 +19,7 @@ export interface Project {
   period?: string;
   githubUrl?: string;
   liveUrl?: string;
+  whitepaperUrl?: string;
   coverImage?: string;
   demoVideo?: string;
   screenshots?: Array<{

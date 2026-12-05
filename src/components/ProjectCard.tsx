@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Play, Image as ImageIcon } from 'lucide-react';
+import { ArrowUpRight, Play, Image as ImageIcon, FileText } from 'lucide-react';
 import { Project } from '../types';
 import { ProjectMockup } from './ProjectMockup';
 import { GithubIcon } from './icons';
@@ -108,6 +108,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             </Link>
 
             <div className="flex items-center gap-3">
+              {project.whitepaperUrl && (
+                <a
+                  href={project.whitepaperUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-mono text-[11px]"
+                  title="Technical Whitepaper (PDF)"
+                >
+                  <FileText className="w-3 h-3" />
+                  <span>Whitepaper</span>
+                </a>
+              )}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
